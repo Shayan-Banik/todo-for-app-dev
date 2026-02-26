@@ -1,4 +1,3 @@
-
 import React, {
   createContext,
   ReactNode,
@@ -110,14 +109,14 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const toggleTheme = async () => {
-  const newTheme = !isDarkMode;
-  setIsDarkMode(newTheme);
-  try {
-    await AsyncStorage.setItem("theme", JSON.stringify(newTheme));
-  } catch (error) {
-    console.log(error);
-  }
-};
+    const newTheme = !isDarkMode;
+    setIsDarkMode(newTheme);
+    try {
+      await AsyncStorage.setItem("theme", JSON.stringify(newTheme));
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   const colors = isDarkMode ? darkColors : lightColors;
 
