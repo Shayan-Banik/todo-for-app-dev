@@ -1,5 +1,5 @@
-import { mutation, query } from "./_generated/server";
 import { ConvexError, v } from "convex/values";
+import { mutation, query } from "./_generated/server";
 
 export const getTodos = query({
   handler: async (ctx) => {
@@ -48,11 +48,11 @@ export const updateTodo = mutation({
   },
 });
 
-
 export const clearAllTodos = mutation({
-    handler: async (ctx) => {
-        const todos = await ctx.db.query("todos").collect();
-        const deletePromises = todos.map((todo) => ctx.db.delete(todo._id));
-        await Promise.all(deletePromises);
-    }
+  handler: async (ctx) => {
+    const todos = await ctx.db.query("todos").collect();
+    const deletePromises = todos.map((todo) => ctx.db.delete(todo._id));
+    await Promise.all(deletePromises);
+    return { deletedCount: todos.length };
+  },
 });

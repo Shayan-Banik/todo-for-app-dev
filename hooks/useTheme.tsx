@@ -1,3 +1,4 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import React, {
   createContext,
   ReactNode,
@@ -5,7 +6,6 @@ import React, {
   useEffect,
   useState,
 } from "react";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export interface ColorScheme {
   bg: string;
@@ -92,7 +92,7 @@ const darkColors: ColorScheme = {
 };
 
 interface ThemeContextType {
-  isDrakMode: boolean;
+  isDarkMode: boolean;
   colors: ColorScheme;
   toggleTheme: () => void;
 }
@@ -122,7 +122,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
 
   return (
     <ThemeContext.Provider
-      value={{ isDrakMode: isDarkMode, colors, toggleTheme }}>
+      value={{ isDarkMode: isDarkMode, colors, toggleTheme }}>
       {children}
     </ThemeContext.Provider>
   );
